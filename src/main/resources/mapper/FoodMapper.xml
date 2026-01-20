@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.orderMeals.mapper.FoodMapper">
+
+    <!-- 联表查询菜品 + 分类名称 -->
+    <select id="getFoodWithCate" resultType="Food">
+        SELECT f.*, c.cate_name
+        FROM food f
+                 LEFT JOIN category c ON f.cate_id = c.id
+        ORDER BY c.sort ASC, f.id ASC
+    </select>
+
+    <!-- 根据分类ID查询菜品 -->
+    <select id="getFoodListByCateId" parameterType="Integer" resultType="Food">
+        SELECT * FROM food WHERE cate_id = #{cateId} ORDER BY id ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <!-- 全局配置 -->
+    <settings>
+        <!-- 开启下划线命名 <==> 驼峰命名 自动映射 (数据库字段：cate_name → 实体类属性：cateName) -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+        <!-- 开启延迟加载 -->
+        <setting name="lazyLoadingEnabled" value="true"/>
+        <!-- 关闭立即加载所有属性 -->
+        <setting name="aggressiveLazyLoading" value="false"/>
+        <!-- 开启二级缓存 -->
+        <setting name="cacheEnabled" value="true"/>
+        <!-- 日志实现：和yml里的日志配置一致，控制台打印SQL -->
+        <setting name="logImpl" value="STDOUT_LOGGING"/>
+    </settings>
+
+    <!-- 别名配置：简化XML中实体类的全路径，直接写类名即可 -->
+    <typeAliases>
+        <package name="com.example.orderMeals.entity"/>
+    </typeAliases>
+
+    <!-- 映射器：扫描所有自定义的Mapper XML文件 -->
+    <mappers>
+        <package name="com.example.orderMeals.mapper"/>
+    </mappers>
+</configuration>

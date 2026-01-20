@@ -1,0 +1,22 @@
+server:
+  port: 8080  # 后端端口
+  servlet:
+    context-path: /
+
+spring:
+  # 数据库连接配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/huoguo_order?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root  # 你的MySQL账号
+    password: root    # 你的MySQL密码
+  # JSON时间格式配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  config-location: classpath:mybatis-plus-config.xml  # 全局XML配置
+#  mapper-locations: classpath:mapper/**/*.xml         # Mapper XML扫描路径
+  type-aliases-package: com.example.orderMeals.entity             # 实体类别名包

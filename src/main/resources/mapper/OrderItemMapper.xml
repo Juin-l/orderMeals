@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.orderMeals.mapper.OrderItemMapper">
+
+    <!-- 联表查询菜品 + 分类名称 -->
+    <select id="getOrderItemWithFood" resultType="java.util.Map" parameterType="Long">
+        SELECT oi.id item_id, oi.food_name, oi.price, oi.num, f.img_url
+        FROM order_item oi
+                 LEFT JOIN food f ON oi.food_id = f.id
+        WHERE oi.order_id = #{orderId}
+    </select>
+
+    <!-- 批量插入订单详情 -->
+    <insert id="getFoodListByCateId">
+        INSERT INTO order_item(order_id,food_id,food_name,price,num)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.orderId},#{item.foodId}，#{item.foodName},#{item.price},#{num})
+        </foreach>
+    </insert>
+
+</mapper>
